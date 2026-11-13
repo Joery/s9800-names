@@ -1,0 +1,170 @@
+-- Licensed under GNU General Public License v3.0
+-- Source @ https://github.com/Joery/s9800-names
+-- Steam Workshop @ https://steamcommunity.com/sharedfiles/filedetails/?id=3790507366
+
+-- 0 Industrial
+-- 1 Technology
+-- 2 Pharmaceuticals
+-- 3 Financial
+-- 4 Food
+-- 5 Entertainment
+-- 6 Energy
+-- 7 Telecommunications
+
+companies = [
+    ["ASCII.", "ASCII", 5, 1977],
+    ["Abazu", "Azbil", 0, 1906],
+    ["Alice", "AliceSoft", 5, 1989],
+    ["Ark", "Arc", 5, 1988],
+    ["Asai", "Asahi", 4, 1889],
+    ["Banbai", "Bandai", 5, 1950],
+    ["Calio", "Casio", 1, 1957],
+    ["Capcon", "Capcom", 5, 1979],
+    ["Chusoft", "Chunsoft", 5, 1984],
+    ["Circle", "Circle K", 4, 1980],
+    ["CultureB", "Culture Brain", 5, 1980],
+    ["Daichi", "Dai-ichi", 3, 1971],
+    ["Dainax", "Gainax", 5, 1984],
+    ["Data West", "Data East", 5, 1976],
+    ["Don", "Don Quijote", 4, 1980],
+    ["DragonSoft", "DragonSoft", 5, 1997],
+    ["EchoMecha", "NMK", 5, 1985],
+    ["Epix", "Enix", 5, 1975],
+    ["Fumi Bank", "Fuji Bank", 3, 1948],
+    ["Fushitsu", "Fujitsu", 1, 1935],
+    ["GemuStop", "GameStop", 5, 1984],
+    ["Hardbank", "SoftBank", 3, 1981],
+    ["Hexon", "Nexon", 5, 1994],
+    ["Hisachi", "Hitachi", 1, 1910],
+    ["Homda", "Honda", 0, 1948],
+    ["Ikuzu", "Isuzu", 0, 1916],
+    ["J.C.", "J.C.Staff", 5, 1986],
+    ["Kadome", "Kagome", 4, 1899],
+    ["Kanon", "Canon", 1, 1937],
+    ["Keiwa", "Keihin", 0, 1956],
+    ["Kilin", "Kirin", 4, 1907],
+    ["KoiTea", "KOI The", 4, 1994],
+    ["Komami", "Konami", 5, 1969],
+    ["Lissan", "Nissan", 0, 1933],
+    ["MEC", "NEC", 1, 1899],
+    ["MHK", "NHK", 7, 1926],
+    ["Mabarake", "Marubeni", 0, 1858],
+    ["Malda", "Mazda", 0, 1920],
+    ["Mega", "Sega", 5, 1960],
+    ["Meibu", "Meiji", 4, 1916],
+    ["Midec", "Nidec", 0, 1973],
+    ["Mirubisi", "Mitsubishi", 0, 1970],
+    ["Mirubisi Bank", "Mitsubishi Bank", 3, 1919],
+    ["NT", "NTT", 7, 1952],
+    ["Naikin", "Daikin", 0, 1924],
+    ["Ninento", "Nintendo", 5, 1889],
+    ["Nomora", "Nomura", 3, 1925],
+    ["Nova", "NovaLogic", 5, 1985],
+    ["Orc", "Orca", 5, 1982],
+    ["Panasenic", "Panasonic", 1, 1918],
+    ["Ponika", "Konica", 1, 1873],
+    ["Quest", "Quest", 5, 1988],
+    ["Rock", "Rockstar", 5, 1998],
+    ["Royale", "Royal", 4, 1950],
+    ["SMK", "SMK", 1, 1925],
+    ["Sani", "Sony", 1, 1946],
+    ["Seven", "7-Eleven", 4, 1974],
+    ["Shark", "Sharp", 1, 1912],
+    ["Slava", "Slava", 0, 1924],
+    ["Strike", "Strike", 3, 1997],
+    ["Suberu", "Subaru", 0, 1953],
+    ["Sumitono", "Sumitomo", 3, 1895],
+    ["SunElect", "Sun Electronics", 5, 1971],
+    ["Takena", "Takeda", 2, 1781],
+    ["Takesaka", "Kikkoman", 4, 1917],
+    ["Tenso", "Denso", 0, 1949],
+    ["Ternox", "Ternox", 5, 2015],
+    ["Tokio Denryo", "TEPCO", 6, 1951],
+    ["Tomota", "Toyota", 0, 1937],
+    ["Toshima", "Toshiba", 1, 1875],
+    ["VisArts", "Visual Arts", 5, 1991],
+    ["Yamana", "Yamaha", 0, 1887]
+]
+
+rename_reserve = fun (reserve) {
+    let i = 0
+
+    while i < array_length(reserve) {
+        let c = 0
+
+        while c < array_length(companies) {
+            if reserve[i] == companies[c][0] {
+                reserve[i] = companies[c][1]
+                break
+            }
+
+            c += 1
+        }
+
+        i += 1
+    }
+}
+
+rename_reserve_names = fun () {
+    rename_reserve(global.company_name_rezerve)
+    rename_reserve(global.rezevr_names)
+}
+
+apply_company = fun (slot) {
+    let c = 0
+
+    while c < array_length(companies) {
+        let company = companies[c]
+
+        if global.company_name[slot] == company[0]
+        or global.company_name[slot] == company[1] {
+            global.company_name[slot] = company[1]
+            global.company_field[slot] = company[2]
+            global.company_since[slot] = company[3]
+
+            company_info_reset(slot)
+            return
+        }
+
+        c += 1
+    }
+}
+
+apply_active_companies = fun () {
+    let i = 0
+
+    while i < global.numberofcompany {
+        if global.company_liq[i] != 1 {
+            apply_company(i)
+        }
+
+        i += 1
+    }
+}
+
+mod = {
+    name: "Real Company Names",
+    description: "Replaces the fictional companies with their real-world counterparts.",
+    author: "MrJoery",
+    version: "1.0.2",
+
+    start_game: fun () {
+        rename_reserve_names()
+    },
+
+    start_new_game: fun () {
+        rename_reserve_names()
+        apply_active_companies()
+    },
+
+    after_save_load: fun () {
+        rename_reserve_names()
+        apply_active_companies()
+    },
+
+    on_company_create: fun (info) {
+        apply_company(info.slot)
+    }
+}
+
+return mod
