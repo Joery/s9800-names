@@ -1,0 +1,59 @@
+Mod that replaces all 72 fictional company names with their closest real-world counterparts. Industries & founding years are also corrected where needed.
+Most other mods seem to only replace companies that can appear at the start of the game. This mod also replaces companies that appear later during the game.
+
+Examples:
+
+[table]
+[tr]
+[th]Old[/th]
+[th]New[/th]
+[/tr]
+[tr]
+[td]Banbai[/td]
+[td]Bandai[/td]
+[/tr]
+[tr]
+[td]Calio[/td]
+[td]Casio[/td]
+[/tr]
+[tr]
+[td]Lissan[/td]
+[td]Nissan[/td]
+[/tr]
+[tr]
+[td]Seven[/td]
+[td]7-Eleven[/td]
+[/tr]
+[/table]
+
+[h3]Customization[/h3]
+
+You can change the company details yourself if you want something different.
+
+Open [b]names.meow[/b] with a text editor like Notepad++. The default location is:
+[code]C:\Program Files (x86)\Steam\SteamApps\Workshop\Content\1539140\3790507366\[/code]
+
+Each entry follows this format:
+[code]["Original Name", "New Name", Industry, Founding Year][/code]
+
+Industry numbers:
+0 = Industrial
+1 = Technology
+2 = Pharmaceuticals
+3 = Financial
+4 = Food
+5 = Entertainment
+6 = Energy
+7 = Telecommunications
+
+Replace the new name, industry & founding year with the values you want. Don't change the original name, as the mod uses it to identify the company. Don't use commas in names. Otherwise you'll get syntax errors.
+
+After you're done, save the file & restart the game for the changes to take effect.
+
+[b]Note:[/b] Mod updates will overwrite manual changes. If you make any changes, keep a backup of the file.
+
+[h3]Compatibility[/h3]
+
+Tested with version 0.10.2.x. Works with both new & existing saves. Doesn't disable achievements. The mod can be safely removed without breaking saves. Changes already applied to existing companies won't revert.
+
+Also check out my other mods [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790505363]Buyout & Merger Cooldown[/url] & [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790506341]More Starting Money[/url].
