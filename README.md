@@ -1,4 +1,8 @@
-# s9800-names
+![Real Company Names](.github/logo.png)
+
+# Real Company Names
+*A mod for STONKS-9800: Stock Market Simulator*
+
 STONKS-9800 mod that replaces the fictional companies with their real-world counterparts.
 
 ## Installation
