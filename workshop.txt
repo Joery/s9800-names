@@ -54,6 +54,6 @@ After you're done, save the file & restart the game for the changes to take effe
 
 [h3]Compatibility[/h3]
 
-Tested with version 0.10.2.x. Works with both new & existing saves. Doesn't disable achievements. The mod can be safely removed without breaking saves. Changes already applied to existing companies won't revert.
+Tested with version 0.11.x. Works with both new & existing saves. Doesn't disable achievements. The mod can be safely removed without breaking saves. Changes already applied to existing companies won't revert.
 
 Also check out my other mods [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790505363]Buyout & Merger Cooldown[/url] & [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3790506341]More Starting Money[/url].
